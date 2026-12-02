@@ -4,119 +4,110 @@ import Cartao from '../components/Cartao.astro';
 import { empresa } from '../data/empresa.js';
 ---
 
-<LayoutBase 
-	titulo="Fale Conosco" 
-	descricao={`Entre em contato com a ${empresa.nome}.`}
+<LayoutBase
+    titulo="Fale Conosco"
+    descricao={`Entre em contato com a ${empresa.nome}.`}
 >
-	<section class="secao">
-		<div class="container">
-			<div class="cabecalho-secao">
-				<h1>Fale Conosco</h1>
-				<p>Deseja construir uma solução de software sob medida para o seu negócio? Entre em contato com a {empresa.nome}!</p>
-			</div>
+    <section class="secao">
+        <div class="container">
+            <div class="bloco-fachada">
+                <Cartao>
+                    <figure class="fachada-sede">
+                        <img
+                            src={empresa.contato.imagem.src}
+                            alt={empresa.contato.imagem.alt}
+                        />
+                        <figcaption>{empresa.contato.imagem.legenda}</figcaption>
+                    </figure>
+                </Cartao>
+            </div>
 
-			{empresa.contato.imagem && (
-				<div class="balao-imagem-empresa">
-					<Cartao>
-						<figure class="figura-empresa">
-							<img 
-								src={empresa.contato.imagem.src} 
-								alt={empresa.contato.imagem.alt} 
-								class="imagem-empresa"
-							/>
-							{empresa.contato.imagem.legenda && (
-								<figcaption class="legenda-empresa">
-									{empresa.contato.imagem.legenda}
-								</figcaption>
-							)}
-						</figure>
-					</Cartao>
-				</div>
-			)}
+            <div class="cabecalho-secao">
+                <h1>Fale Conosco</h1>
+                <p>Deseja construir uma solução de software sob medida para o seu negócio? Entre em contato com a {empresa.nome}!</p>
+            </div>
 
-			<div class="grid-contato">
-				<Cartao>
-					<h2>Nossa Sede</h2>
-					<address>
-						{empresa.contato.endereco.logradouro}, {empresa.contato.endereco.complemento}<br/>
-						{empresa.contato.endereco.bairro}<br/>
-						{empresa.contato.endereco.cidadeEstado}<br/>
-						CEP: {empresa.contato.endereco.cep}
-					</address>
-				</Cartao>
+            <div class="grid-contato">
+                <Cartao>
+                    <h2>Nossa Sede</h2>
+                    <address>
+                        {empresa.contato.endereco.logradouro}, {empresa.contato.endereco.complemento}<br/>
+                        {empresa.contato.endereco.bairro}<br/>
+                        {empresa.contato.endereco.cidadeEstado}<br/>
+                        CEP: {empresa.contato.endereco.cep}
+                    </address>
+                </Cartao>
 
-				<Cartao>
-					<h2>Canais Digitais</h2>
-					<p><strong>E-mail:</strong> <a href={`mailto:${empresa.contato.email}`}>{empresa.contato.email}</a></p>
-					<p><strong>Telefone:</strong> {empresa.contato.telefone}</p>
-				</Cartao>
-			</div>
-		</div>
-	</section>
+                <Cartao>
+                    <h2>Canais Digitais</h2>
+                    <p><strong>E-mail:</strong> <a href={`mailto:${empresa.contato.email}`}>{empresa.contato.email}</a></p>
+                    <p><strong>Telefone:</strong> {empresa.contato.telefone}</p>
+                </Cartao>
+            </div>
+        </div>
+    </section>
 </LayoutBase>
 
 <style>
-	.cabecalho-secao {
-		margin-bottom: 3rem;
-	}
+    .bloco-fachada {
+        width: 100%;
+        margin-bottom: 3rem;
+    }
 
-	.cabecalho-secao p {
-		font-size: 1.125rem;
-		color: var(--cor-texto-secundario);
-	}
+    .fachada-sede {
+        margin: 0;
+        width: 100%;
+    }
 
-	/* Cartão da imagem alinhado à largura dos cartões abaixo e sem vazamento */
-	.balao-imagem-empresa {
-		width: 100%;
-		min-width: 0;
-		margin: 0 0 2.5rem 0;
-		overflow: hidden;
-	}
+    .fachada-sede img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 460px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: calc(var(--borda-raio) - 4px);
+    }
 
-	.figura-empresa {
-		margin: 0;
-		width: 100%;
-		min-width: 0;
-	}
+    .fachada-sede figcaption {
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 0.95rem;
+        color: var(--cor-texto-secundario);
+    }
 
-	.imagem-empresa {
-		display: block;
-		width: 100%;
-		max-width: 100%;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		border-radius: var(--borda-raio);
-	}
+    .cabecalho-secao {
+        margin-bottom: 3rem;
+    }
 
-	.legenda-empresa {
-		margin-top: 0.75rem;
-		font-size: 0.95rem;
-		line-height: 1.4;
-		text-align: center;
-		color: var(--cor-texto-secundario);
-	}
+    .cabecalho-secao p {
+        font-size: 1.15rem;
+        color: var(--cor-texto);
+    }
 
-	.grid-contato {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 2rem;
-	}
+    .grid-contato {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
 
-	.grid-contato h2 {
-		font-size: 1.5rem;
-		margin-bottom: 1rem;
-		color: #1f71ff;
-	}
+    .grid-contato h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--azul-profundo);
+    }
 
-	address {
-		font-style: normal;
-	}
+    address {
+        font-style: normal;
+        color: var(--cor-texto);
+    }
 
-	.grid-contato p {
-		margin-bottom: 0.5rem;
-	}
+    .grid-contato p {
+        margin-bottom: 0.5rem;
+        color: var(--cor-texto);
+    }
 
-	.grid-contato p:last-child {
-		margin-bottom: 0;
-	}
+    .grid-contato p:last-child {
+        margin-bottom: 0;
+    }
 </style>
