@@ -112,7 +112,7 @@ a:hover {
   display: inline-block;
   font-family: var(--fonte-principal);
   background-color: var(--azul-vivo);
-  color: var(--areia-clara);
+  color: #ffffff;
   padding: 0.85rem 1.75rem;
   border-radius: var(--borda-raio);
   font-weight: 700;
